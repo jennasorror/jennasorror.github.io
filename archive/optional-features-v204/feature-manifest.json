@@ -1,0 +1,20 @@
+{
+  "strudel": {
+    "controls": {
+      "1": "<button class=\"strudel-play-button\" type=\"button\" data-beat=\"1\" data-beat-audio=\"/assets/strudel-beat-1-loop.wav\" aria-pressed=\"false\" aria-label=\"Play beat 1\"><svg aria-hidden=\"true\" viewbox=\"0 0 20 20\" fill=\"currentColor\"><path class=\"audio-play-icon\" d=\"M6 3.5 16 10 6 16.5Z\"></path><path class=\"audio-pause-icon\" d=\"M5 4h3v12H5Zm7 0h3v12h-3Z\"></path></svg><span data-audio-label>Play beat 1</span></button><span class=\"sr-only\" data-audio-status role=\"status\"></span>",
+      "2": "<button class=\"strudel-play-button\" type=\"button\" data-beat=\"2\" data-beat-audio=\"/assets/strudel-beat-2-loop.wav\" aria-pressed=\"false\" aria-label=\"Play beat 2\"><svg aria-hidden=\"true\" viewbox=\"0 0 20 20\" fill=\"currentColor\"><path class=\"audio-play-icon\" d=\"M6 3.5 16 10 6 16.5Z\"></path><path class=\"audio-pause-icon\" d=\"M5 4h3v12H5Zm7 0h3v12h-3Z\"></path></svg><span data-audio-label>Play beat 2</span></button><span class=\"sr-only\" data-audio-status role=\"status\"></span>",
+      "3": "<button class=\"strudel-play-button\" type=\"button\" data-beat=\"3\" data-beat-audio=\"/assets/strudel-beat-3-loop.wav\" aria-pressed=\"false\" aria-label=\"Play beat 3\"><svg aria-hidden=\"true\" viewbox=\"0 0 20 20\" fill=\"currentColor\"><path class=\"audio-play-icon\" d=\"M6 3.5 16 10 6 16.5Z\"></path><path class=\"audio-pause-icon\" d=\"M5 4h3v12H5Zm7 0h3v12h-3Z\"></path></svg><span data-audio-label>Play beat 3</span></button><span class=\"sr-only\" data-audio-status role=\"status\"></span>"
+    },
+    "assets": [
+      "strudel-beat-1-loop.wav",
+      "strudel-beat-2-loop.wav",
+      "strudel-beat-3-loop.wav"
+    ],
+    "script": "<script defer src=\"/strudel-player.js?v=c03bacc382\"></script>",
+    "description": "<p>lately i've been playing around with <a href=\"https://strudel.cc\" target=\"_blank\" rel=\"noopener noreferrer\">strudel</a> - an open-source platform for coding your own music, using javascript! you might want a pair of headphones for this <svg class=\"strudel-headphones\" aria-label=\"headphones\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M4 14v-3a8 8 0 0 1 16 0v3M4 13H3v7h4v-7Zm16 0h1v7h-4v-7Z\"></path></svg></p>"
+  },
+  "doodles": {
+    "photos": "<span class=\"desk-doodle desk-doodle--camera\" aria-hidden=\"true\"></span>",
+    "articles": "<span class=\"desk-doodle desk-doodle--notebook\" aria-hidden=\"true\"></span>"
+  }
+}

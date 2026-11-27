@@ -1,0 +1,23 @@
+// @title bt3
+setcpm(30)
+const basslines = ["{f@7 G@9 C@7 a#@9}%8", "{G#@15 d4 C@7 a#@5.5 d@3.5}%8"]
+const leads = ["{d#@7 a#@9 d#@7 f@6 d#@3}%8"]
+const kickk = ["~ ~ ~ ~ ~ ~ ~ ~", "x ~ ~ ~ ~ x ~ ~"]
+const postgainnn = [0,1]
+const bassnotes = pick("<0 1 2 1./4>",basslines).sub(12)
+const ssaw = s("supersaw:0:0.1").lpf(10).lpdecay(.3).lpq(0).distort("3:.15")
+const b34t = 1
+const energy = (mouseX.segment(2).range(4,12))
+$: stack(
+ s("bd").bank("RolandTR909").postgain(1.5).struct(pick(kickk,b34t)),
+ s("~ cp").bank("RolandTR808").fast(2).gain(0.6).lpf(5000).speed(1.2).end(0.045),
+ s("~ hh!4 ~!5 hh!6").bank("RolandTR808").gain(0.3)
+)._punchcard({height:60,width:900})
+$: note(bassnotes.add("{-12 0}%8")).s("supersaw:0:0.1").lpf(10).lpdecay(.3).lpq(0).distort("3:.15").struct("x(8,8)").detune(.5).unison(4).decay(0.25).release(1).sustain(0.3).gain(1.5).postgain(pick(postgainnn,b34t)).lpenv(energy)._punchcard({height:60,width:800})
+$: note(bassnotes.add("0").sub("0")).struct("{0 1}%8").s("gm_percussive_organ:1").room(.8).postgain(2).lpenv(energy)._punchcard({height:60,width:800})
+$: note(pick("<0>/4",leads).add(12)).s("supersaw:0:0.1").lpf(10).lpdecay(.3).lpq(0).distort("3:.15").struct("x(8,8)").gain(0.5).detune(.55).sustain(0.4).hpf(100).mask(1).lpenv(energy).postgain(pick(postgainnn,b34t))._punchcard({height:60,width:800})
+$: note("<f4 [a#3 c4] d#4 [f4 d#4]>*2").s("gm_pad_sweep").legato(1.3).gain(0.2).room(1.4).lpf(3000).hpf(300)._pitchwheel()
+$: note("<[f3,ab3,c4,eb4,g4] [ab3,c4,eb4,g4] [c4,eb4,g4,bb4] [bb3,d4,f4,ab4]>").struct("x ~ ~ x ~ ~ x ~").s("gm_epiano1").gain(0.4).lpf(2500).hpf(200).room(0.6)._punchcard()
+$: note("<[f3,ab3,c4,eb4,g4] [ab3,c4,eb4,g4] [c4,eb4,g4,bb4] [bb3,d4,f4,ab4]>").s("gm_synth_strings_1").legato(1).gain(0.12).lpf(2500).hpf(200).room(0.6)._scope()
+$: note("<[f3,ab3,c4] [ab3,c4,eb4] [c4,eb4,g4] [bb3,d4,f4]>").s("gm_synth_strings_1").attack(0.6).release(1.2).gain(0.36).lpf(2500).room(0.8)._punchcard()
+$: note(pick("<0>/4",leads).add(24)).s("gm_glockenspiel").gain(0.2).delay(0.5).delaytime(0.375).delayfeedback(0.5).room(0.8)

@@ -1,0 +1,27 @@
+setcpm(132/4)
+samples('github:tidalcycles/dirt-samples')
+// kick 4 drums bass + keys
+const kicks = "<[x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~] [x ~ ~ ~ ~ ~ ~ x ~ ~ x ~ ~ x ~ ~]>"
+// drums
+$: stack(
+ s("bd").struct(kicks).bank("RolandTR909").gain(1).shape(.15).color("cyan plum")._scope(),
+ s("sd").struct("~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~").bank("RolandTR909").gain(.55).room(.15).clip(1),
+ s("cp").struct("~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~").bank("RolandTR808").gain(.35).room(.2).color("violet orchid fuchsia"),
+ s("sd").struct("~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~").bank("RolandTR808").gain(.2).clip(.2).color("violet plum magenta"),
+ s("hh*8").bank("RolandTR808").gain("[.45 .25]*4").swingBy(1/6,4).lpf(4000).room(.15).color("plum fuchsia deeppink"),
+ s("oh").struct("~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~").bank("RolandTR808").gain(.15).lpf(4000).color("aquamarine deepskyblue cyan"),
+ s("rim").struct("~ x ~ ~ ~ x ~ ~").bank("RolandTR808").gain(.3).color("dodgerblue plum fuschia")
+).compressor("-20:10:10:.002:.01")
+// breaksss
+$: s("breaks165").loopAt(1).chop(16).lpf(7000).gain(.5).color("plum pink")
+// bass
+$: stack(
+ note("<a1 g#1 f#1 b1>").struct(kicks).s("sine").decay(.6).sustain(.3).release(.2).clip(4).distort(.2).lpf(220).gain(.9).color("dodgerblue cyan royalblue")._scope({color:"deepskyblue"}),
+ note("<a1 g#1 f#1 b1>").struct(kicks).s("sawtooth").decay(.25).sustain(.1).clip(2).lpf(350).gain(.1).color("cyan blueviolet dodgerblue")._punchcard()
+)
+// chord stabs
+_$: note("<[a3,c#4,e4,g#4,b4] [g#3,b3,d#4,f#4] [f#3,a3,c#4,e4,g#4] [b3,e4,f#4,a4]>").struct("x ~ ~ x ~ ~ x ~ ~ ~ x ~ ~ ~ ~ ~").s("fmpiano").attack(.01).release(.5).clip(1).crush(10).lpf(4000).room(.4).gain(.8).color("violet orchid fuchsia")
+// pad
+$: note("<[a3,c#4,e4,g#4] [g#3,b3,d#4,f#4] [f#3,a3,c#4,e4] [b3,e4,f#4,a4]>").s("supersaw").lpf(sine.range(800,2000).slow(8)).attack(.4).release(1.2).room(.7).gain(.12).color("dodgerblue violet plum")
+// arp
+$: note("<[a4 c#5 e5 g#5 b5 g#5 e5 c#5] [g#4 b4 d#5 f#5 b5 f#5 d#5 b4] [f#4 a4 c#5 e5 g#5 e5 c#5 a4] [b4 e5 f#5 a5 f#5 e5 b4 a4]>").s("triangle").decay(.2).sustain(0).tremsync(16).tremolodepth(1).tremoloskew(.5).room(1).gain(.08).color("cyan magenta indigo")._pianoroll({cycles:4})

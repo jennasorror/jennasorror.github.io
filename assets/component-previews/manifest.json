@@ -1,0 +1,296 @@
+[
+  {
+    "slug": "project-card",
+    "name": "Project card",
+    "source": "home",
+    "context": "project-grid"
+  },
+  {
+    "slug": "opening-kpi",
+    "name": "Opening KPI",
+    "source": "clip",
+    "context": "case"
+  },
+  {
+    "slug": "button",
+    "name": "Button",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "research-quote",
+    "name": "Research quote",
+    "source": "clip",
+    "context": "case section-content clip-insights-copy"
+  },
+  {
+    "slug": "comparison-bar",
+    "name": "Comparison bar",
+    "source": "inv",
+    "context": "case section-content"
+  },
+  {
+    "slug": "finding-response",
+    "name": "Finding / Design response",
+    "source": "clip",
+    "context": "case section-content"
+  },
+  {
+    "slug": "evidence-viewer",
+    "name": "Evidence viewer",
+    "source": "dear",
+    "context": "case section-content"
+  },
+  {
+    "slug": "project-metadata",
+    "name": "Project metadata",
+    "source": "clip",
+    "context": "case"
+  },
+  {
+    "slug": "navigation",
+    "name": "Navigation",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "footer",
+    "name": "Footer",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "disclosure",
+    "name": "Disclosure",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "metric-card",
+    "name": "Metric flip card",
+    "source": "locus",
+    "context": "case section-content"
+  },
+  {
+    "slug": "flow-card",
+    "name": "Information-flow card",
+    "source": "clip",
+    "context": "information-flow has-flips"
+  },
+  {
+    "slug": "sticky-note",
+    "name": "Playground sticky note",
+    "source": "about",
+    "context": ""
+  },
+  {
+    "slug": "playground-asset",
+    "name": "Playground asset",
+    "source": "about",
+    "context": "interests-board"
+  },
+  {
+    "slug": "portrait-comments",
+    "name": "Portrait comments",
+    "source": "about",
+    "context": ""
+  },
+  {
+    "slug": "evidence-tabs",
+    "name": "Evidence tabs",
+    "source": "clip",
+    "context": "case"
+  },
+  {
+    "slug": "chart-slideshow",
+    "name": "Chart slideshow",
+    "source": "clip",
+    "context": "case section-content"
+  },
+  {
+    "slug": "resize-grip",
+    "name": "Corner resize grip",
+    "source": "about",
+    "context": ""
+  },
+  {
+    "slug": "motion-toggle",
+    "name": "Motion toggle",
+    "source": "dear",
+    "context": ""
+  },
+  {
+    "slug": "assumption-note",
+    "name": "Assumption checked",
+    "source": "inv",
+    "context": "case"
+  },
+  {
+    "slug": "impact-register",
+    "name": "Impact register",
+    "source": "locus",
+    "context": "case"
+  },
+  {
+    "slug": "screen-walkthrough",
+    "name": "Prototype viewer",
+    "source": "inv",
+    "context": "case"
+  },
+  {
+    "slug": "icon-button",
+    "name": "Icon button",
+    "source": "clip",
+    "context": "gallery-arrows"
+  },
+  {
+    "slug": "close-button",
+    "name": "Dialog close control",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "heading",
+    "name": "Section heading",
+    "source": "clip",
+    "context": "case section-content"
+  },
+  {
+    "slug": "body-text",
+    "name": "Body text",
+    "source": "clip",
+    "context": "case case-heading"
+  },
+  {
+    "slug": "caption",
+    "name": "Evidence caption",
+    "source": "dear",
+    "context": "case section-content"
+  },
+  {
+    "slug": "divider",
+    "name": "Divider",
+    "source": "clip",
+    "context": "clip-local-evidence clip-local-evidence--stacked"
+  },
+  {
+    "slug": "contrast-status",
+    "name": "Contrast status",
+    "source": "system",
+    "context": "pairing-ratio"
+  },
+  {
+    "slug": "research-label",
+    "name": "Research label",
+    "source": "clip",
+    "context": "case section-content clip-local-evidence"
+  },
+  {
+    "slug": "brand-mark",
+    "name": "Signature mark",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "text-link",
+    "name": "Text link",
+    "source": "home",
+    "context": "hero-sub"
+  },
+  {
+    "slug": "system-link",
+    "name": "Navigation action",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "icon-family",
+    "name": "Interface icons",
+    "source": "system",
+    "context": ""
+  },
+  {
+    "slug": "eyebrow",
+    "name": "Eyebrow",
+    "source": "clip",
+    "context": ""
+  },
+  {
+    "slug": "section-marker",
+    "name": "Section marker",
+    "source": "clip",
+    "context": "case-reading-content"
+  },
+  {
+    "slug": "artifact-badge",
+    "name": "Exploration label",
+    "source": "inv",
+    "context": "exploration-board"
+  },
+  {
+    "slug": "status-indicators",
+    "name": "Comparison indicators",
+    "source": "inv",
+    "context": ""
+  },
+  {
+    "slug": "range-control",
+    "name": "Range control",
+    "source": "system",
+    "context": ""
+  },
+  {
+    "slug": "color-tile",
+    "name": "Color tile",
+    "source": "system",
+    "context": ""
+  },
+  {
+    "slug": "image-action",
+    "name": "Image expansion action",
+    "source": "dear",
+    "context": "image-button"
+  },
+  {
+    "slug": "result-callout",
+    "name": "Research result",
+    "source": "inv",
+    "context": "case section-content"
+  },
+  {
+    "slug": "shortcuts",
+    "name": "Story shortcuts",
+    "source": "clip",
+    "context": "case"
+  },
+  {
+    "slug": "next-project",
+    "name": "Case-study navigation",
+    "source": "dear",
+    "context": ""
+  },
+  {
+    "slug": "sidebar-index",
+    "name": "Story index",
+    "source": "clip",
+    "context": "case-reading-layout"
+  },
+  {
+    "slug": "mobile-menu",
+    "name": "Sidebar navigation",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "image-dialog",
+    "name": "Expanded evidence dialog",
+    "source": "home",
+    "context": ""
+  },
+  {
+    "slug": "page-introduction",
+    "name": "Project introduction",
+    "source": "clip",
+    "context": "case"
+  }
+]

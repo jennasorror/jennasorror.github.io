@@ -1,18 +1,29 @@
-const dialog = document.querySelector('dialog:not(.mobile-menu)');
+const dialog = document.querySelector('dialog:not(.mobile-menu):not(.catalog-dialog)');
 let imageTrigger;
 document.querySelectorAll('[data-expand]').forEach(button => {
   button.addEventListener('click', () => {
     imageTrigger = button;
-    const image = button.querySelector('img');
+    const image = button.querySelector('img') || button.closest('figure')?.querySelector('.evidence-image');
     const full = dialog.querySelector('img');
-    full.src = image.currentSrc || image.src;
-    full.alt = image.alt;
-    dialog.querySelector('.viewer-caption').textContent = button.closest('figure')?.querySelector('figcaption')?.textContent || image.alt || '';
+    const source = button.dataset.imageSource || image?.currentSrc || image?.src;
+    if (!source) return;
+    full.src = source;
+    full.alt = button.dataset.imageAlt || image?.alt || '';
+    dialog.querySelector('.viewer-caption').textContent = button.dataset.imageAlt || button.closest('figure')?.querySelector('figcaption')?.textContent || image?.alt || '';
     dialog.showModal();
     document.body.style.overflow = 'hidden';
   });
 });
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+// Keep Tab on the viewer's controls instead of Chrome's document-body sentinel.
+dialog.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(el => el.getClientRects().length);
+  const first = controls[0], last = controls[controls.length - 1];
+  if (!first) return;
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 dialog.addEventListener('close', () => {
   document.body.style.overflow = '';
   imageTrigger?.focus();
@@ -20,16 +31,6 @@ dialog.addEventListener('close', () => {
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
-const doodle = document.querySelector('.doodle-story');
-if (doodle) {
-  const toggle = doodle.querySelector('.doodle-toggle');
-  toggle.addEventListener('click', () => {
-    const paused = doodle.classList.toggle('is-paused');
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? 'Play doodle animation' : 'Pause doodle animation');
-  });
-}
-
 // Muted, inline playback when a scenario enters view. Manual pause wins on re-entry.
 document.querySelectorAll('video[data-scroll-play]').forEach(video=>{
  let manuallyPaused=false,autoPause=false;
@@ -50,14 +51,28 @@ document.querySelectorAll('video[data-scroll-play]').forEach(video=>{
   else if(!video.paused){autoPause=true;video.pause();}
  });},{threshold:.55});observer.observe(video);
 });
-// No autoplay: visitors can swipe, use arrows, or jump directly to a screen collection.
+// Related-screen galleries animate one slide at either loop boundary.
 document.querySelectorAll('.screen-gallery').forEach(gallery=>{
  const track=gallery.querySelector('.gallery-track'),slides=[...gallery.querySelectorAll('.gallery-slide')],jumps=[...gallery.querySelectorAll('[data-gallery-index]')],status=gallery.querySelector('.gallery-status');
- let current=0;
- function selected(i){current=i;jumps.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));status.textContent=gallery.hasAttribute('data-compact-gallery')?`${i+1} of ${slides.length}`:`${i+1} of ${slides.length} · ${slides[i].querySelector('.gallery-slide-label').textContent}`;}
- function go(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});selected(i);}
+ if(!slides.length)return;
+ let current=0,loopTarget=null,programmaticWrap=false,settleTimer;
+ const componentBrowser=gallery.classList.contains('component-browser');
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let leading=null,trailing=null;
+ function cloneSlide(slide){const clone=slide.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.setAttribute('inert','');clone.dataset.loopClone='true';clone.style.pointerEvents='none';clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));clone.querySelectorAll('button,a,input,select,textarea,[tabindex]').forEach(el=>{el.tabIndex=-1;});return clone;}
+ if(slides.length>1&&!componentBrowser&&!gallery.classList.contains('clip-chart-gallery')){leading=cloneSlide(slides[slides.length-1]);trailing=cloneSlide(slides[0]);track.insertBefore(leading,slides[0]);track.append(trailing);}
+ const physical=leading?[leading,...slides,trailing]:slides;
+ const leftOf=slide=>slide.offsetLeft-physical[0].offsetLeft;
+ function fitComponent(){if(componentBrowser){slides.forEach(slide=>{slide.style.maxHeight='none';});const max=Math.max(...slides.map(slide=>slide.getBoundingClientRect().height)),box=getComputedStyle(track),scrollbar=Math.max(0,track.offsetHeight-track.clientHeight),height=Math.ceil(max+parseFloat(box.paddingTop)+parseFloat(box.paddingBottom)+scrollbar+1);if(Math.abs(track.getBoundingClientRect().height-height)>1)track.style.height=height+'px';}}
+ if(componentBrowser){const observer=new ResizeObserver(fitComponent);slides.forEach(slide=>observer.observe(slide));requestAnimationFrame(fitComponent);addEventListener('component-preview-resize',fitComponent);}
+ function selected(i){current=i;if(gallery.classList.contains('clip-chart-gallery'))gallery.parentElement.querySelectorAll('.clip-chart-explanations li').forEach((item,n)=>item.classList.toggle('is-current',n===i));gallery.querySelector('[data-gallery-prev]').disabled=slides.length<2;gallery.querySelector('[data-gallery-next]').disabled=slides.length<2;jumps.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));const label=slides[i].querySelector('.gallery-slide-label')?.textContent||slides[i].dataset.slideLabel||'';status.textContent=gallery.hasAttribute('data-compact-gallery')?`${i+1} of ${slides.length}`:`${i+1} of ${slides.length}${label?' · '+label:''}`;fitComponent();}
+ function finishLoop(){clearTimeout(settleTimer);if(loopTarget!==null){const target=loopTarget;loopTarget=null;programmaticWrap=false;track.scrollTo({left:leftOf(slides[target]),behavior:'instant'});selected(target);}else programmaticWrap=false;}
+ function settleSoon(){clearTimeout(settleTimer);settleTimer=setTimeout(finishLoop,160);}
+ function go(index){if(loopTarget!==null)finishLoop();const wrapped=index<0||index>=slides.length,next=(index+slides.length)%slides.length;if(wrapped&&leading&&!reduced()){loopTarget=next;programmaticWrap=true;track.scrollTo({left:leftOf(index<0?leading:trailing),behavior:'smooth'});settleSoon();}else{track.scrollTo({left:leftOf(slides[next]),behavior:componentBrowser||reduced()?'instant':'smooth'});}selected(next);}
  gallery.querySelector('[data-gallery-prev]').addEventListener('click',()=>go(current-1));gallery.querySelector('[data-gallery-next]').addEventListener('click',()=>go(current+1));jumps.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
- let ticking=false;track.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const left=track.scrollLeft;let nearest=0;slides.forEach((slide,i)=>{if(Math.abs(slide.offsetLeft-slides[0].offsetLeft-left)<Math.abs(slides[nearest].offsetLeft-slides[0].offsetLeft-left))nearest=i;});selected(nearest);ticking=false;});ticking=true;}},{passive:true});
+ let ticking=false;track.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{if(!programmaticWrap){let nearest=physical[0];physical.forEach(slide=>{if(Math.abs(leftOf(slide)-track.scrollLeft)<Math.abs(leftOf(nearest)-track.scrollLeft))nearest=slide;});const mapped=nearest===leading?slides.length-1:nearest===trailing?0:slides.indexOf(nearest);selected(mapped);loopTarget=nearest===leading||nearest===trailing?mapped:null;}settleSoon();ticking=false;});},{passive:true});
+ track.addEventListener('scrollend',finishLoop);
+ track.scrollTo({left:leftOf(slides[0]),behavior:'instant'});selected(0);
  track.addEventListener('keydown',event=>{if(event.target===track&&(event.key==='ArrowRight'||event.key==='ArrowLeft')){event.preventDefault();go(current+(event.key==='ArrowRight'?1:-1));}});
 });
 
@@ -66,7 +81,7 @@ document.addEventListener('click',event=>{if(event.target.closest('[aria-disable
 document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('[aria-disabled="true"]')){event.preventDefault();event.stopImmediatePropagation();}},true);
 
 // Evidence viewers expose the real project artifacts, with keyboard-operable tabs.
-document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=[...viewer.querySelectorAll('[role=tab]')],panels=[...viewer.querySelectorAll('[role=tabpanel]')];function select(index,focus=false){tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});if(focus)tabs[index].focus();}tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(index));tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();select(next,true);});});});
+document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=[...viewer.querySelectorAll('[role=tab]')].filter(tab=>!tab.closest('[data-screen-choice]')),panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));function select(index,focus=false){tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});if(focus)tabs[index].focus();}tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(index));tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();select(next,true);});});});
 
 // Keep the reading index in sync with the section crossing the reading line.
 (()=>{
@@ -83,57 +98,6 @@ document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=
 })();
 // The global navigation reflects the current page or project collection.
 (()=>{const path=location.pathname.replace(/\/$/,'')||'/';document.querySelectorAll('header a:not(.brand)').forEach(link=>{const target=new URL(link.href,location.href).pathname.replace(/\/$/,'')||'/';link.removeAttribute('aria-current');if(target===path)link.setAttribute('aria-current','page');else if(target==='/'&&path.startsWith('/case-studies/'))link.setAttribute('aria-current','true');});})();
-
-// Anchored 3D stipple sphere. Pointer movement tilts the surface and sends a soft ripple through it.
-// No autoplay loop: the sculpture rests once its spring and ripple have settled.
-(()=>{
- const canvas=document.querySelector('.pixel-star');if(!canvas)return;
- const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=true,inside=false,raf=0,last=0,clock=0,seed=2701;
- const state={rx:.18,ry:-.28,hover:0,px:0,py:0},target={rx:.18,ry:-.28,hover:0,px:0,py:0};
- const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- const count=3600,golden=Math.PI*(3-Math.sqrt(5));
- const points=Array.from({length:count},(_,i)=>{const y=1-2*(i+.5)/count,r=Math.sqrt(1-y*y),a=i*golden+(random()-.5)*.09;return {x:Math.cos(a)*r,y,z:Math.sin(a)*r,size:.72+random()*.65,tone:i%3,phase:random()*Math.PI*2};});
- let ripples=[];
- function resting(){return Math.abs(state.rx-target.rx)+Math.abs(state.ry-target.ry)+Math.abs(state.hover-target.hover)+Math.abs(state.px-target.px)+Math.abs(state.py-target.py)<.0005&&ripples.length===0;}
- function draw(){
-  ctx.clearRect(0,0,384,384);
-  const colors=['70,66,160','105,101,219','139,136,231'];
-  const cx=Math.cos(state.rx),sx=Math.sin(state.rx),cy=Math.cos(state.ry),sy=Math.sin(state.ry);
-  const brush={x:state.px*.7,y:state.py*.7};brush.z=Math.sqrt(Math.max(.04,1-brush.x*brush.x-brush.y*brush.y));
-  const ordered=points.map(p=>{let x=p.x*cy+p.z*sy,z=-p.x*sy+p.z*cy,y=p.y*cx-z*sx;z=p.y*sx+z*cx;
-   const alignment=x*brush.x+y*brush.y+z*brush.z;
-   const dimple=Math.pow(Math.max(0,alignment),12)*state.hover;
-   let wave=0;for(const r of ripples){const angle=Math.acos(Math.max(-1,Math.min(1,x*r.x+y*r.y+z*r.z)));const distance=angle-r.age*2.3;wave+=Math.exp(-distance*distance*18)*Math.sin(r.age*10)*Math.exp(-r.age*2)*11;}
-   const amount=Math.min(1,Math.hypot(state.px,state.py))*state.hover;
-   const heading=Math.atan2(state.py,state.px),angle=Math.atan2(y,x),difference=angle-heading;
-   const lobe=Math.pow(Math.max(0,Math.cos(difference)),4);
-   const organic=state.hover*(7*Math.sin(angle*3+state.ry*3)+5*Math.cos(angle*2-state.rx*4));
-   const radius=104+organic+24*amount*lobe-18*dimple+wave;
-   const along=x*Math.cos(heading)+y*Math.sin(heading),across=-x*Math.sin(heading)+y*Math.cos(heading);
-   const stretched=along*(1+.31*amount),narrowed=across*(1-.16*amount);
-   x=stretched*Math.cos(heading)-narrowed*Math.sin(heading);
-   y=stretched*Math.sin(heading)+narrowed*Math.cos(heading);
-   const depth=radius*z,perspective=460/(460-depth);
-   return {p,x:192+x*radius*perspective,y:188+y*radius*perspective,z,scale:perspective,light:.22+.78*Math.max(0,-.35*x-.45*y+.82*z)};
-  }).sort((a,b)=>a.z-b.z);
-  for(const v of ordered){const alpha=v.z<0?.065+.07*(v.z+1):.3+.5*v.light;const size=v.p.size*v.scale*(v.z<0?.8:1.08);ctx.fillStyle=`rgba(${colors[v.p.tone]},${alpha})`;ctx.fillRect(v.x,v.y,size,size);}
- }
- function tick(now){raf=0;if(reduce.matches||!visible||document.hidden){last=0;draw();return;}const dt=last?Math.min((now-last)/1000,.045):.016;last=now;clock+=dt;const ease=1-Math.exp(-dt*7);
-  for(const key of Object.keys(state))state[key]+=(target[key]-state[key])*ease;
-  ripples.forEach(r=>r.age+=dt);ripples=ripples.filter(r=>r.age<1.6);draw();
-  if(!resting())raf=requestAnimationFrame(tick);else last=0;
- }
- function wake(){if(!reduce.matches&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(tick);}else if(reduce.matches)draw();}
- function point(event){if(reduce.matches)return;const r=canvas.getBoundingClientRect();const x=Math.max(-1,Math.min(1,((event.clientX-r.left)/r.width-.5)*2)),y=Math.max(-1,Math.min(1,((event.clientY-r.top)/r.height-.5)*2));inside=true;target.rx=.18+y*.62;target.ry=-.28+x*.8;target.hover=1;target.px=x;target.py=y;wake();}
- function ripple(event){if(reduce.matches)return;point(event);const x=target.px*.7,y=target.py*.7;ripples.push({x,y,z:Math.sqrt(Math.max(.04,1-x*x-y*y)),age:0});ripples=ripples.slice(-3);wake();}
- canvas.addEventListener('pointermove',point);canvas.addEventListener('pointerenter',ripple);canvas.addEventListener('pointerdown',ripple);
- canvas.addEventListener('pointerleave',()=>{inside=false;Object.assign(target,{rx:.18,ry:-.28,hover:0,px:0,py:0});wake();});
- new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake();else if(raf){cancelAnimationFrame(raf);raf=0;last=0;}}).observe(canvas);
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else wake();});
- reduce.addEventListener('change',()=>{if(reduce.matches){if(raf)cancelAnimationFrame(raf);raf=0;ripples=[];Object.assign(state,{rx:.18,ry:-.28,hover:0,px:0,py:0});Object.assign(target,state);draw();}else wake();});
- draw();
-})();
 
 // A native modal provides focus containment and Escape behavior for the mobile sidebar.
 (()=>{
@@ -195,3 +159,9 @@ document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=
   };
   timer = setTimeout(type, 180);
 })();
+
+// Fixed specimen canvases scale uniformly, like images; captions never reflow their contents.
+(()=>{const frames=[...document.querySelectorAll('iframe[data-component-specimen]')],sizes=new WeakMap(),contentWidths=new WeakMap();
+function layout(frame){const shell=frame.parentElement,canvas=Number(frame.dataset.canvasWidth)||640,height=sizes.get(frame)||180,fixed=!!frame.closest('.component-browser'),stageHeight=fixed?shell.clientHeight:height*Math.min(1,shell.clientWidth/canvas),scale=Math.min(1,shell.clientWidth/(contentWidths.get(frame)||canvas),stageHeight/height);if(!fixed)shell.style.height=Math.ceil(stageHeight)+'px';frame.style.width=canvas+'px';frame.style.height=height+'px';frame.style.transform='scale('+scale+')';frame.style.left=((shell.clientWidth-canvas*scale)/2)+'px';frame.style.top=Math.max(0,(stageHeight-height*scale)/2)+'px';dispatchEvent(new Event('component-preview-resize'));}
+addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='portfolio-component-height')return;const frame=frames.find(frame=>frame.contentWindow===event.source),height=Number(event.data.height);if(!frame||!Number.isFinite(height)||height<1||height>10000)return;sizes.set(frame,height);const contentWidth=Number(event.data.contentWidth);if(Number.isFinite(contentWidth)&&contentWidth>0&&contentWidth<=10000)contentWidths.set(frame,contentWidth);layout(frame);});
+for(const frame of frames){const shell=frame.parentElement,canvas=Number(frame.dataset.canvasWidth)||640;let lastWidth=0,lastHeight=0;const measure=(force=false)=>{if(!force&&lastWidth===shell.clientWidth&&lastHeight===shell.clientHeight)return;lastWidth=shell.clientWidth;lastHeight=shell.clientHeight;layout(frame);frame.contentWindow?.postMessage({type:'portfolio-component-measure',width:canvas},location.origin);};frame.addEventListener('load',()=>measure(true));new ResizeObserver(()=>measure()).observe(shell);measure(true);}})();

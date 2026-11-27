@@ -1,0 +1,707 @@
+[
+  {
+    "slug": "button",
+    "name": "Button",
+    "level": "Atom",
+    "width": 240,
+    "purpose": "Makes actions recognizable across pages.",
+    "classes": ".pill",
+    "tokens": "--button-background / --radius-pill",
+    "production_usage": {
+      "index.html": 1,
+      "about/index.html": 1,
+      "design-system/index.html": 5
+    }
+  },
+  {
+    "slug": "icon-button",
+    "name": "Icon button",
+    "level": "Atom",
+    "width": 120,
+    "purpose": "Keeps compact actions labeled for assistive technology.",
+    "classes": ".gallery-arrows button",
+    "tokens": "--icon-size / --focus-ring",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 2
+    }
+  },
+  {
+    "slug": "close-button",
+    "name": "Dialog close control",
+    "level": "Atom",
+    "width": 220,
+    "purpose": "Provides an explicit way to dismiss expanded evidence.",
+    "classes": "dialog .close",
+    "tokens": "--type-control / --focus-ring",
+    "production_usage": {
+      "index.html": 1,
+      "about/index.html": 1,
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "heading",
+    "name": "Section heading",
+    "level": "Atom",
+    "width": 580,
+    "purpose": "Introduces the decision or insight in a section.",
+    "classes": ".section-content h2",
+    "tokens": "--type-section / --font-display",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 8,
+      "case-studies/dear/index.html": 6,
+      "case-studies/locus/index.html": 7,
+      "case-studies/involvemint/index.html": 5
+    }
+  },
+  {
+    "slug": "body-text",
+    "name": "Body text",
+    "level": "Atom",
+    "width": 300,
+    "purpose": "Carries the main reading content.",
+    "classes": ".intro / p",
+    "tokens": "--type-body / --font-body",
+    "production_usage": {
+      "index.html": 8,
+      "about/index.html": 17,
+      "case-studies/clip-onai/index.html": 35,
+      "case-studies/dear/index.html": 27,
+      "case-studies/locus/index.html": 45,
+      "case-studies/involvemint/index.html": 34,
+      "design-system/index.html": 149
+    }
+  },
+  {
+    "slug": "caption",
+    "name": "Evidence caption",
+    "level": "Atom",
+    "width": 580,
+    "purpose": "Keeps an explanation beside its evidence.",
+    "classes": "figcaption",
+    "tokens": "--type-caption / --text-secondary",
+    "production_usage": {
+      "about/index.html": 5,
+      "case-studies/clip-onai/index.html": 9,
+      "case-studies/dear/index.html": 6,
+      "case-studies/locus/index.html": 9,
+      "case-studies/involvemint/index.html": 6,
+      "design-system/index.html": 7
+    }
+  },
+  {
+    "slug": "divider",
+    "name": "Divider",
+    "level": "Atom",
+    "width": 400,
+    "purpose": "Separates related parts without adding another heading.",
+    "classes": ".finding-divider",
+    "tokens": "--border-control",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 2
+    }
+  },
+  {
+    "slug": "contrast-status",
+    "name": "Contrast status",
+    "level": "Atom",
+    "width": 180,
+    "purpose": "Pairs a pass or fail label with its semantic color.",
+    "classes": ".contrast-pass / .contrast-fail",
+    "tokens": "--color-after / --color-before",
+    "production_usage": {
+      "design-system/index.html": 3
+    }
+  },
+  {
+    "slug": "research-label",
+    "name": "Research label",
+    "level": "Atom",
+    "width": 300,
+    "purpose": "Identifies the research context of a callout.",
+    "classes": ".research-kicker",
+    "tokens": "--type-heading / --action-primary",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 2
+    }
+  },
+  {
+    "slug": "brand-mark",
+    "name": "Signature mark",
+    "level": "Atom",
+    "width": 1280,
+    "purpose": "Identifies the portfolio and links home.",
+    "classes": ".home-mark",
+    "tokens": "--action-primary",
+    "production_usage": {
+      "index.html": 1,
+      "about/index.html": 1,
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "text-link",
+    "name": "Text link",
+    "level": "Atom",
+    "width": 300,
+    "purpose": "Connects supporting text to its source.",
+    "classes": "a",
+    "tokens": "--action-primary / --focus-ring",
+    "production_usage": {
+      "index.html": 24,
+      "about/index.html": 23,
+      "case-studies/clip-onai/index.html": 30,
+      "case-studies/dear/index.html": 30,
+      "case-studies/locus/index.html": 30,
+      "case-studies/involvemint/index.html": 29,
+      "design-system/index.html": 74
+    }
+  },
+  {
+    "slug": "system-link",
+    "name": "Navigation action",
+    "level": "Atom",
+    "width": 1280,
+    "purpose": "Opens the design-system case study; a color tile, type sample, spacing ruler and component set assemble on interaction.",
+    "classes": ".system-link / .system-kit",
+    "tokens": "--color-iris / --focus-ring",
+    "production_usage": {
+      "index.html": 2,
+      "about/index.html": 2,
+      "case-studies/clip-onai/index.html": 2,
+      "case-studies/dear/index.html": 2,
+      "case-studies/locus/index.html": 2,
+      "case-studies/involvemint/index.html": 2,
+      "design-system/index.html": 2
+    }
+  },
+  {
+    "slug": "icon-family",
+    "name": "Interface icons",
+    "level": "Atom",
+    "width": 580,
+    "purpose": "Uses one icon family for interface actions.",
+    "classes": ".interface-icon",
+    "tokens": "--icon-size / --icon-stroke",
+    "production_usage": {
+      "index.html": 11,
+      "about/index.html": 7,
+      "case-studies/clip-onai/index.html": 45,
+      "case-studies/dear/index.html": 21,
+      "case-studies/locus/index.html": 34,
+      "case-studies/involvemint/index.html": 22,
+      "design-system/index.html": 25
+    }
+  },
+  {
+    "slug": "eyebrow",
+    "name": "Eyebrow",
+    "level": "Atom",
+    "width": 440,
+    "purpose": "Labels context above a page title.",
+    "classes": ".eyebrow",
+    "tokens": "--type-caption / --font-display",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "section-marker",
+    "name": "Section marker",
+    "level": "Atom",
+    "width": 280,
+    "purpose": "Pairs a section number with its topic.",
+    "classes": ".section-label / .section-number",
+    "tokens": "--type-caption / --surface-highlight",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 16,
+      "case-studies/dear/index.html": 12,
+      "case-studies/locus/index.html": 14,
+      "case-studies/involvemint/index.html": 10
+    }
+  },
+  {
+    "slug": "artifact-badge",
+    "name": "Exploration label",
+    "level": "Atom",
+    "width": 340,
+    "purpose": "Distinguishes earlier explorations from final screens.",
+    "classes": ".artifact-stage",
+    "tokens": "--type-caption / --text-secondary",
+    "production_usage": {
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "status-indicators",
+    "name": "Comparison indicators",
+    "level": "Atom",
+    "width": 120,
+    "purpose": "Pairs before or after color with a recognizable symbol.",
+    "classes": ".phase-signal",
+    "tokens": "--color-before / --color-after",
+    "production_usage": {
+      "case-studies/locus/index.html": 2,
+      "case-studies/involvemint/index.html": 2
+    }
+  },
+  {
+    "slug": "range-control",
+    "name": "Range control",
+    "level": "Atom",
+    "width": 300,
+    "purpose": "Adjusts one ordered numeric value.",
+    "classes": ".spacing-scrubber input",
+    "tokens": "--action-primary / --focus-ring",
+    "production_usage": {
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "color-tile",
+    "name": "Color tile",
+    "level": "Atom",
+    "width": 250,
+    "purpose": "Keeps a color role, token and hex value together.",
+    "classes": ".palette-swatch",
+    "tokens": "--border-subtle / --radius-control",
+    "production_usage": {
+      "design-system/index.html": 16
+    }
+  },
+  {
+    "slug": "project-card",
+    "name": "Project card",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Pairs a thumbnail with a short description and three context tags.",
+    "classes": ".project-card",
+    "tokens": "--radius-project / --type-card",
+    "production_usage": {
+      "index.html": 4
+    }
+  },
+  {
+    "slug": "opening-kpi",
+    "name": "Opening KPI",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Keeps a number beside its unit and explanation.",
+    "classes": ".opening-kpi",
+    "tokens": "--kpi-surface / --kpi-unit-text",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 2,
+      "case-studies/locus/index.html": 2,
+      "case-studies/involvemint/index.html": 2
+    }
+  },
+  {
+    "slug": "research-quote",
+    "name": "Research quote",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Keeps participant wording and attribution together beside the related evidence.",
+    "classes": "blockquote.research-quote-standalone",
+    "tokens": "--text-primary / --text-secondary",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1
+    }
+  },
+  {
+    "slug": "comparison-bar",
+    "name": "Comparison bar",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Pairs visual progress with numerical text.",
+    "classes": ".paired-row / .paired-track",
+    "tokens": "--color-before / --color-after",
+    "production_usage": {
+      "case-studies/involvemint/index.html": 16
+    }
+  },
+  {
+    "slug": "project-metadata",
+    "name": "Project metadata",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Labels role, duration, team and tools.",
+    "classes": ".project-meta",
+    "tokens": "--type-caption / --space-6",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "disclosure",
+    "name": "Disclosure",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Keeps optional detail available without interrupting the story.",
+    "classes": ".portfolio-disclosure",
+    "tokens": "--border-control / --radius-control",
+    "production_usage": {
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "image-action",
+    "name": "Image expansion action",
+    "level": "Molecule",
+    "width": 300,
+    "purpose": "Labels the action for opening complete evidence.",
+    "classes": ".image-button .expand",
+    "tokens": "--type-caption / --icon-size",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 11,
+      "case-studies/dear/index.html": 5,
+      "case-studies/locus/index.html": 2,
+      "case-studies/involvemint/index.html": 4
+    }
+  },
+  {
+    "slug": "result-callout",
+    "name": "Research result",
+    "level": "Molecule",
+    "width": 580,
+    "purpose": "Highlights a recorded result with its source.",
+    "classes": ".research-note--result",
+    "tokens": "--action-primary / --text-primary",
+    "production_usage": {
+      "case-studies/involvemint/index.html": 2
+    }
+  },
+  {
+    "slug": "shortcuts",
+    "name": "Story shortcuts",
+    "level": "Molecule",
+    "width": 580,
+    "purpose": "Offers direct access to decisions and outcomes.",
+    "classes": ".story-shortcuts",
+    "tokens": "--action-primary / --focus-ring",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "next-project",
+    "name": "Case-study navigation",
+    "level": "Molecule",
+    "width": 640,
+    "purpose": "Connects the end of a story to the next project.",
+    "classes": ".next-project",
+    "tokens": "--text-primary / --action-primary",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "finding-response",
+    "name": "Finding / Design response",
+    "level": "Organism",
+    "width": 640,
+    "purpose": "Pairs a research observation with the design response.",
+    "classes": ".clip-local-evidence / .finding-response",
+    "tokens": "--type-caption / --surface-research",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 4
+    }
+  },
+  {
+    "slug": "evidence-viewer",
+    "name": "Evidence viewer",
+    "level": "Organism",
+    "width": 640,
+    "purpose": "Expands a complete image with its caption.",
+    "classes": ".image-button / dialog",
+    "tokens": "--radius-image / --focus-ring",
+    "production_usage": {
+      "index.html": 2,
+      "about/index.html": 2,
+      "case-studies/clip-onai/index.html": 13,
+      "case-studies/dear/index.html": 7,
+      "case-studies/locus/index.html": 4,
+      "case-studies/involvemint/index.html": 6,
+      "design-system/index.html": 2
+    }
+  },
+  {
+    "slug": "navigation",
+    "name": "Navigation",
+    "level": "Organism",
+    "width": 1280,
+    "purpose": "Provides desktop links and a modal mobile menu.",
+    "classes": "header / .mobile-menu",
+    "tokens": "--focus-ring / --surface-page",
+    "production_usage": {
+      "index.html": 2,
+      "about/index.html": 2,
+      "case-studies/clip-onai/index.html": 2,
+      "case-studies/dear/index.html": 2,
+      "case-studies/locus/index.html": 2,
+      "case-studies/involvemint/index.html": 2,
+      "design-system/index.html": 2
+    }
+  },
+  {
+    "slug": "footer",
+    "name": "Footer",
+    "level": "Organism",
+    "width": 1280,
+    "purpose": "Repeats contact and navigation destinations.",
+    "classes": "footer",
+    "tokens": "--text-primary / --border-subtle",
+    "production_usage": {
+      "index.html": 1,
+      "about/index.html": 1,
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "sidebar-index",
+    "name": "Story index",
+    "level": "Organism",
+    "width": 250,
+    "purpose": "Provides a desktop outline of the current story.",
+    "classes": ".case-nav",
+    "tokens": "--type-caption / --action-primary",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "mobile-menu",
+    "name": "Mobile navigation menu",
+    "level": "Organism",
+    "width": 440,
+    "purpose": "Groups page links and contact details in the mobile menu.",
+    "classes": ".mobile-menu",
+    "tokens": "--surface-page / --focus-ring",
+    "production_usage": {
+      "index.html": 1,
+      "about/index.html": 1,
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1,
+      "design-system/index.html": 1
+    }
+  },
+  {
+    "slug": "image-dialog",
+    "name": "Expanded evidence dialog",
+    "level": "Organism",
+    "width": 760,
+    "purpose": "Keeps full-size evidence and its close action together.",
+    "classes": "dialog / .image-stage",
+    "tokens": "--surface-page / --focus-ring",
+    "production_usage": {
+      "index.html": 3,
+      "about/index.html": 3,
+      "case-studies/clip-onai/index.html": 3,
+      "case-studies/dear/index.html": 3,
+      "case-studies/locus/index.html": 3,
+      "case-studies/involvemint/index.html": 3,
+      "design-system/index.html": 3
+    }
+  },
+  {
+    "slug": "page-introduction",
+    "name": "Project introduction",
+    "level": "Organism",
+    "width": 800,
+    "purpose": "Establishes the project context before the story.",
+    "classes": ".case-heading",
+    "tokens": "--type-title / --reading-width",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "assumption-note",
+    "name": "Assumption checked",
+    "level": "Molecule",
+    "width": 680,
+    "purpose": "Connects a direction to the evidence that changed it.",
+    "classes": ".editor-note",
+    "tokens": "--action-primary / --space-5",
+    "production_usage": {
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "impact-register",
+    "name": "Impact register",
+    "level": "Organism",
+    "width": 800,
+    "purpose": "Repeats results beside their measurement method and sample.",
+    "classes": ".impact-register",
+    "tokens": "--action-primary / --type-caption",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 1,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 1
+    }
+  },
+  {
+    "slug": "screen-walkthrough",
+    "name": "Prototype viewer",
+    "level": "Organism",
+    "width": 800,
+    "purpose": "Uses shared tabs to show related images or one looping prototype at a time.",
+    "classes": ".prototype-viewer / .prototype-tab",
+    "tokens": "--border-subtle / --focus-ring",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 3,
+      "case-studies/dear/index.html": 3,
+      "case-studies/involvemint/index.html": 3
+    }
+  },
+  {
+    "slug": "motion-toggle",
+    "name": "Tertiary playback control",
+    "level": "Molecule",
+    "width": 400,
+    "purpose": "Starts or pauses the selected prototype with less emphasis than a primary action.",
+    "classes": ".motion-toggle",
+    "tokens": "--text-secondary / --focus-ring",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1,
+      "case-studies/dear/index.html": 3,
+      "case-studies/locus/index.html": 1,
+      "case-studies/involvemint/index.html": 2
+    }
+  },
+  {
+    "slug": "metric-card",
+    "name": "Metric flip card",
+    "level": "Molecule",
+    "width": 230,
+    "purpose": "Reveals a plain-language metric definition without moving surrounding tiles.",
+    "classes": ".warehouse-metric / .metric-face",
+    "tokens": "--font-display / --text-primary",
+    "production_usage": {
+      "case-studies/locus/index.html": 36
+    }
+  },
+  {
+    "slug": "flow-card",
+    "name": "Information-flow card",
+    "level": "Molecule",
+    "width": 300,
+    "purpose": "Pairs one stage with its explanation; both flip faces keep the same dimensions.",
+    "classes": ".flow-flip / .flow-face",
+    "tokens": "--text-primary / --border-subtle",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 15
+    }
+  },
+  {
+    "slug": "sticky-note",
+    "name": "Playground sticky note",
+    "level": "Molecule",
+    "width": 360,
+    "purpose": "Keeps each collection\u2019s description beside its draggable assets.",
+    "classes": ".desk-sticky",
+    "tokens": "--font-body / --text-primary",
+    "production_usage": {
+      "about/index.html": 4
+    }
+  },
+  {
+    "slug": "playground-asset",
+    "name": "Playground asset",
+    "level": "Molecule",
+    "width": 380,
+    "purpose": "Displays one proportional image that can be moved and resized independently.",
+    "classes": ".interest-piece / .interest-image-slot",
+    "tokens": "--radius-image / --text-primary",
+    "production_usage": {
+      "about/index.html": 22
+    }
+  },
+  {
+    "slug": "portrait-comments",
+    "name": "Portrait comments",
+    "level": "Organism",
+    "width": 540,
+    "purpose": "Pins short personal annotations to the portrait, with hover, tap and close actions.",
+    "classes": ".about-portrait / .portrait-comment",
+    "tokens": "--color-iris / --font-body",
+    "production_usage": {
+      "about/index.html": 4
+    }
+  },
+  {
+    "slug": "evidence-tabs",
+    "name": "Evidence tabs",
+    "level": "Molecule",
+    "width": 680,
+    "purpose": "Switches a related screen or prototype while retaining its title and context.",
+    "classes": ".prototype-tabs / .prototype-tab",
+    "tokens": "--focus-ring / --border-subtle",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 3,
+      "case-studies/dear/index.html": 3,
+      "case-studies/involvemint/index.html": 3
+    }
+  },
+  {
+    "slug": "chart-slideshow",
+    "name": "Chart slideshow",
+    "level": "Organism",
+    "width": 800,
+    "purpose": "Groups charts with previous/next controls, an index, and a matching progress indicator.",
+    "classes": ".clip-chart-gallery / .chart-carousel-progress",
+    "tokens": "--color-iris / --border-subtle",
+    "production_usage": {
+      "case-studies/clip-onai/index.html": 1
+    }
+  },
+  {
+    "slug": "resize-grip",
+    "name": "Corner resize grip",
+    "level": "Atom",
+    "width": 180,
+    "purpose": "Offers proportional resizing with pointer drag or arrow keys, without reflowing nearby assets.",
+    "classes": ".interest-resize-handle",
+    "tokens": "--color-iris / --focus-ring",
+    "production_usage": {
+      "about/index.html": "created by editorial.js for every playground asset"
+    }
+  }
+]

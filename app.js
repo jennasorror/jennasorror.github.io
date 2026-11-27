@@ -115,49 +115,17 @@ document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=
  const path=location.pathname;menu.querySelectorAll('[data-menu-page]').forEach(link=>{const selected=link.dataset.menuPage==='work'?(path==='/'||path.startsWith('/case-studies/')):path.startsWith(link.dataset.menuPage==='about'?'/about/':'/design-system/');if(selected)link.setAttribute('aria-current','page');});
 })();
 
-// A single, irregular typing pass; assistive technology always gets the full heading.
+// A single letter-resolving typing pass, with a steady rhythm and stable layout.
 (() => {
-  const greeting = document.querySelector('.typed-greeting');
-  if (!greeting) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) return;
-  const text = greeting.textContent;
-  const letters = Array.from(text);
-  const render = value => {
-    greeting.replaceChildren(document.createTextNode(value.endsWith('.') ? value.slice(0, -1) : value));
-    if (value.endsWith('.')) {
-      const dot = document.createElement('span'); dot.className = 'about-heading-dot'; dot.textContent = '.'; greeting.append(dot);
-    }
-  };
-  let index = 0;
-  let timer;
-  const finish = () => {
-    clearTimeout(timer);
-    render(text);
-    greeting.classList.remove('is-typing', 'is-finished');
-  };
-  motion.addEventListener('change', event => { if (event.matches) finish(); });
-  render('');
-  greeting.classList.add('is-typing');
-  const type = () => {
-    render(letters.slice(0, ++index).join(''));
-    if (index === letters.length) {
-      greeting.classList.remove('is-typing');
-      greeting.classList.add('is-finished');
-      return;
-    }
-    const previous = letters[index - 1];
-    // Deliberate word pauses are noticeable on every visit, with light jitter
-    // around a mix of quick keystrokes and slower individual letters.
-    const wordPauses = [430, 650, 45];
-    const wordIndex = letters.slice(0, index).filter(letter => letter === ' ').length - 1;
-    const keystrokes = [40, 145, 60, 180, 45];
-    const baseDelay = previous === ' ' ? (wordPauses[wordIndex] || 430)
-      : keystrokes[(index - 1) % keystrokes.length];
-    const delay = baseDelay + Math.round(Math.random() * 30);
-    timer = setTimeout(type, delay);
-  };
-  timer = setTimeout(type, 180);
+ document.querySelectorAll('[data-resolving-type]').forEach(greeting=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');if(motion.matches)return;
+ const text=greeting.textContent,letters=Array.from(text),near={a:'eo',e:'ca',i:'lt',l:'it',t:'lf',b:'dp',o:'ce',u:'vn',m:'nw',n:'mr',r:'nt',s:'ce',j:'il'};
+ const slots=letters.map(letter=>{const slot=document.createElement('span');slot.className='typing-slot';const measure=document.createElement('span');measure.className='typing-measure';measure.textContent=letter===' '?' ':letter;const ink=document.createElement('span');ink.className='typing-ink';slot.append(measure,ink);return {slot,ink,letter};});
+ greeting.replaceChildren(...slots.map(x=>x.slot));greeting.classList.add('is-resolving');let raf,start;
+ const finish=()=>{cancelAnimationFrame(raf);greeting.textContent=text;greeting.classList.remove('is-resolving');greeting.classList.add('is-resolved');};
+ const step=now=>{start??=now;const elapsed=now-start-140;slots.forEach(({slot,ink,letter},i)=>{const local=elapsed-i*(1170/letters.length);let value='';if(local>=100)value=letter;else if(local>=0){const family=near[letter.toLowerCase()]||letter;value=family[Math.min(family.length-1,Math.floor(local/45))];if(letter!==letter.toLowerCase())value=value.toUpperCase();}if(ink.textContent!==value)ink.textContent=value;});if(elapsed>1280){finish();return;}raf=requestAnimationFrame(step);};
+ document.fonts.ready.then(()=>{if(motion.matches)finish();else raf=requestAnimationFrame(step);});motion.addEventListener('change',e=>{if(e.matches)finish();});
+ });
 })();
 
 // Fixed specimen canvases scale uniformly, like images; captions never reflow their contents.

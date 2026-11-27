@@ -2,10 +2,7 @@
 
 Ready for the root of jennasorror.github.io. Extract and commit the contents of this archive, not the ZIP itself. index.html, assets/, about/, case-studies/ and design-system/ belong at repository root. Keep .nojekyll. No build or package installation is required.
 
-This release includes the current portfolio and these explicit differences from the test site:
-- Original outlined Design system text button, including its component preview and documentation.
-- Original irregular typing animation from before the reference-based experiments.
-- Static typography specimens for Apfel Grotezk and DM Sans; no weight-change animation for either font.
+This release includes the full current portfolio. Its ONLY difference from the test site is the original outlined Design system text button, including its component preview and documentation. The current shared letter-resolving typing animations, distributed portrait comments, centered copyright and typography weight animations for both fonts are included.
 
 All other requested copy, case-study and design-system audit updates are included. Fonts, images, videos, CSS, JavaScript and 49 current component previews are bundled locally. Strudel playback remains archived, with its restoration script and assets. No private hosting configuration or credentials are included.
 

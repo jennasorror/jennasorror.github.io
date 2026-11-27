@@ -275,24 +275,61 @@ h1,h2,h3,h4,.nav-label,.eyebrow{font-weight:500}
 @media(prefers-reduced-motion:reduce){.apfel-proof-light,.apfel-proof-heavy{transition:none!important}}
 
 /* Revision 213: both specimens use the same real variable-weight transition. */
-
+@font-face{font-family:PortfolioApfelSpecimen;src:url('/assets/fonts/apfel-grotezk/portfolio-apfel-specimen-variable.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:block}
 .type-proof-card .display-letter{font-family:PortfolioApfelSpecimen,ApfelGrotezk,sans-serif!important}
 .type-proof-card .family-letter{font-weight:400!important;font-variation-settings:normal!important;-webkit-text-stroke:0!important;transition:font-weight 1000ms cubic-bezier(.25,.1,.2,1)!important}
 .type-proof-card:is(:hover,:focus-visible) .family-letter{font-weight:900!important}
-.original-workflow-evidence .evidence-footer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;grid-column:1/-1;margin-top:12px}
-.original-workflow-evidence .evidence-footer-row>figcaption{margin:0;padding:0;position:static;flex:1;font:400 var(--type-caption)/1.5 var(--font-body)}
-.original-workflow-evidence .evidence-footer-row>.image-footer-action{position:static!important;inset:auto!important;display:inline-flex;align-items:center;width:auto!important;margin:0!important;padding:0!important;flex:none;transform:none!important}
 .typewriter-word{white-space:nowrap;display:inline-block}
 .typewriter-letter{display:inline-block;clip-path:inset(0 100% 0 0);position:relative}
 .typewriter-letter.is-written{clip-path:inset(0);transition:clip-path 110ms linear}
 .typewriter-letter.is-writing::after{content:'';position:absolute;right:0;bottom:.08em;width:.08em;height:.13em;border-radius:50%;background:var(--color-iris)}
-@media(max-width:420px){.original-workflow-evidence .evidence-footer-row{gap:10px}.original-workflow-evidence .evidence-footer-row>figcaption{font-size:12px}.original-workflow-evidence .expand{font-size:12px}}
+@media(max-width:420px){}
 @media(prefers-reduced-motion:reduce){.type-proof-card .family-letter,.typewriter-letter{transition:none!important}}
-.original-workflow-evidence .evidence-footer-row>.evidence-caption-text{margin:0;padding:0;flex:1;font:400 var(--type-caption)/1.5 var(--font-body);color:var(--text-secondary)}
-@media(max-width:420px){.original-workflow-evidence .evidence-footer-row>.evidence-caption-text{font-size:12px}}
+@media(max-width:420px){}
 
-/* Release: typography specimens are static for both families. */
-.type-proof-card .family-letter,.type-proof-card:is(:hover,:focus-visible) .family-letter{font-weight:400!important;font-variation-settings:normal!important;-webkit-text-stroke:0!important;transition:none!important;animation:none!important}
-.type-proof-card .display-letter{font-family:ApfelGrotezk,Arial,sans-serif!important}
-.type-proof-card .family-letter::after{display:none!important;transition:none!important;animation:none!important}
+/* Revision 214: restore original evidence footer, aligning only the existing action. */
+.case figure.original-workflow-evidence>.image-footer-action{align-self:center}
 .typed-greeting::after{display:inline-block!important}
+
+/* Portrait pins occupy separate bands; expanded notes stay within the image. */
+.portrait-comment--location{left:3%;right:auto;top:5%;bottom:auto}
+.portrait-comment--education{left:auto;right:3%;top:40%;bottom:auto}
+.portrait-comment--interests{left:3%;right:auto;top:auto;bottom:5%}
+.about-intro .typed-greeting.is-resolving::after{display:none!important}
+.typing-slot{display:inline-grid;position:relative;white-space:pre}
+.typing-measure,.typing-ink{grid-area:1/1}.typing-measure{visibility:hidden}.typing-ink{position:absolute;inset:0}
+.typing-slot.is-cursor::after{content:"";position:absolute;right:-2px;top:.18em;height:.86em;width:1.5px;background:currentColor}
+
+.portrait-comment--location{left:7%;top:8%}.portrait-comment--education{right:7%}.portrait-comment--interests{left:7%;bottom:8%}
+
+@media(max-width:1150px){
+ .about-intro .about-portrait{padding:12px}
+ .portrait-comment--education{left:7%;right:auto}
+}
+
+@media(max-width:360px){.about-intro .about-portrait{padding:12px}}
+
+@media(max-width:900px){.about-intro{grid-template-columns:minmax(0,1fr)!important}.about-intro .about-portrait{width:min(100%,430px);justify-self:center}}
+
+/* Shared type effect has a caret only on its currently resolving letter. */
+.about-intro .typed-greeting::after{display:none!important;content:none!important}
+[data-resolving-type]{white-space:nowrap}
+
+/* Equal outer columns keep the copyright on the actual center line. */
+body>footer .copyright{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
+body>footer .copyright>a:first-child{justify-self:start}
+body>footer .copyright>span{justify-self:center;text-align:center}
+body>footer .copyright>a:last-child{justify-self:end;text-align:right}
+@media(max-width:600px){body>footer .copyright{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}body>footer .copyright>a{font-size:12px}}
+/* No caret during or after either shared typing animation. */
+.typing-slot::after,[data-resolving-type]::after{display:none!important;content:none!important}
+/* The expanded note needs a readable column beside the pin on narrow portraits. */
+@media(max-width:600px){.about-intro .about-portrait>img.portrait{min-height:340px;object-fit:cover}}
+
+/* Preserve the original comment card: avatar, type, spacing and toolbar. */
+@media(max-width:1150px){.about-intro{grid-template-columns:minmax(0,1fr)!important}.about-intro .about-portrait{width:min(100%,430px);padding:0;justify-self:center}}
+/* Leave a clear visual gap between identity and contact columns. */
+body>footer .footer-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(56px,9vw,128px);row-gap:40px}
+@media(max-width:900px){body>footer .footer-top{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:360px){.about-intro .about-portrait>img.portrait{min-height:380px}}
+@media(min-width:601px){.home-hero .hero-curiosity{display:inline-block;white-space:nowrap}}

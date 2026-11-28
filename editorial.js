@@ -122,3 +122,4 @@ document.querySelectorAll('[data-metric-flip]').forEach(button=>{let pinned=fals
  let frame;const align=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{button.style.transform='';const delta=center(caption)-center(label);button.style.transform=`translateY(${delta.toFixed(2)}px)`;});};
  new ResizeObserver(align).observe(figure);figure.querySelectorAll('img').forEach(image=>image.addEventListener('load',align));document.fonts.ready.then(align);addEventListener('resize',align);align();
 });})();
+

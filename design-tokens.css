@@ -1,7 +1,7 @@
 :root{
 /* Primitives: white, clear ink, Iris identity and Ink text. */
---color-iris-strong:#4642a0;--color-white:#ffffff;--color-ink:#1a1a1a;--color-slate:#565650;--color-line:#deded9;--color-cloud:#f5f5f3;
---color-brand:#6965db;--color-brand-strong:#4642a0;--color-brand-pressed:#2d2966;--color-brand-hover:#393581;
+--color-iris-strong:var(--color-iris);--color-white:#ffffff;--color-ink:#1a1a1a;--color-slate:#565650;--color-line:#deded9;--color-cloud:#f5f5f3;
+--color-brand:var(--color-iris);--color-brand-strong:var(--color-iris);--color-brand-pressed:var(--color-iris);--color-brand-hover:var(--color-iris);
 --color-before:#B42335;--color-after:#176B46;--feedback-before-surface:#FFF0F2;--feedback-after-surface:#E9F8EF;
 /* Semantic roles */
 --surface-page:var(--color-white);--surface-card:var(--color-white);--surface-subtle:var(--color-cloud);--surface-artifact:var(--color-cloud);--surface-highlight:var(--color-white);
@@ -22,7 +22,7 @@
 
 :root{
 /* Selection has an Iris wash. Supporting content stays white. */
---color-brand-wash:#efedff;--color-iris:#6965db;
+--color-brand-wash:color-mix(in srgb,var(--color-iris) 8%,white);--color-iris:#5954d6;
 --surface-support:var(--color-white);--surface-research:var(--color-white);--surface-selected:var(--color-brand-wash);--text-editorial:var(--action-primary);
 --radius-panel:16px;--button-radius:var(--radius-pill);--shadow-soft:0 3px 12px #1a1a1a0a;
 }
@@ -34,3 +34,6 @@
 
 :root{--link-text:var(--color-iris);--link-text-hover:var(--color-iris-strong)}
 :root{--surface-showcase:#e8ecef;--shadow-showcase:0 18px 42px #1a1a1a1a}
+
+/* Accent roles are deliberate; routine reading and structure use neutral ink. */
+:root{--text-editorial:var(--text-secondary);--link-text:var(--text-primary);--link-text-hover:var(--color-iris-strong)}

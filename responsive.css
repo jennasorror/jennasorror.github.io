@@ -101,7 +101,7 @@
 .information-flow .flow-face{position:relative;padding-bottom:44px!important}.information-flow .flow-back{position:absolute}
 .flow-flip-hint{position:absolute;left:18px;bottom:16px;display:block;width:14px;height:14px;color:#607583}.flow-flip-hint>svg{display:block;width:14px;height:14px}
 .dear-checkin-study{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr)}
-.checkin-fidelity-transition{width:48px;height:48px;border:2px solid var(--color-iris-strong);background:var(--color-iris);color:white;box-shadow:0 3px 9px #6965db35}
+.checkin-fidelity-transition{width:48px;height:48px;border:2px solid var(--color-iris-strong);background:var(--color-iris);color:white;box-shadow:0 3px 9px #5954d635}
 .checkin-fidelity-transition>svg{width:28px;height:28px;stroke-width:2.2}.checkin-gap-spacer{width:48px}
 @media(max-width:700px){.dear-checkin-study{grid-template-columns:minmax(0,1fr)}.checkin-fidelity-transition{width:42px;height:42px}.checkin-gap-spacer{width:42px;height:42px}.checkin-fidelity-transition>svg{width:26px;height:26px}}
 .portrait-comment--education{right:6%}
@@ -333,3 +333,112 @@ body>footer .footer-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column
 @media(max-width:900px){body>footer .footer-top{grid-template-columns:minmax(0,1fr);gap:40px}}
 @media(max-width:360px){.about-intro .about-portrait>img.portrait{min-height:380px}}
 @media(min-width:601px){.home-hero .hero-curiosity{display:inline-block;white-space:nowrap}}
+
+/* Keep the contact block at the shared footer's far-right edge. */
+body>footer .footer-top .contacts{justify-self:end;width:max-content;max-width:100%;margin-left:auto;text-align:right}
+body>footer .footer-top .contacts>a{justify-self:end;text-align:right}
+
+/* Move the contact group, preserving its original column gap and left alignment. */
+body>footer .footer-top .contacts{width:min(100%,600px);justify-self:end;margin-left:auto;text-align:left;gap:24px}
+body>footer .footer-top .contacts>a{justify-self:stretch;text-align:left}
+@media(max-width:600px){body>footer .footer-top .contacts{gap:16px}}
+/* One full-text reservation preserves kerning before and after the reveal. */
+[data-resolving-type]{display:inline-grid;position:relative;vertical-align:baseline}
+.typing-full-measure{visibility:hidden;white-space:pre;grid-area:1/1}
+.typing-run{position:absolute;inset:0;pointer-events:none}
+.typing-run .typing-slot{position:absolute;top:0;bottom:0;display:block}
+.typing-run .typing-ink{position:absolute;inset:0;white-space:pre;font:inherit;letter-spacing:inherit}
+/* Chart ink blends with the thumbnail; no white card or robot competes with it. */
+.thumbnail-evidence.thumbnail-locus-layout{inset:23% 6% 7%!important;width:auto!important;display:block;transform:none!important}
+.locus-thumb-charts{height:100%;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.locus-thumb-charts .locus-thumb-crop{height:100%;aspect-ratio:auto;background:transparent;border:0;border-radius:0;box-shadow:none;filter:none;mix-blend-mode:multiply}
+.locus-thumb-charts .locus-thumb-crop+.locus-thumb-crop{border:0}
+.locus-thumb-crop>svg{width:100%;height:100%;object-fit:contain}
+.locus-thumb-aside{position:absolute;right:0;top:-27%;width:10%;display:block}
+.locus-thumb-aside .locus-brand-logo{width:100%;height:auto}
+.locus-thumb-aside .locus-brand-logo img{display:block;width:100%;height:auto}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.project-card:hover .thumbnail-evidence.thumbnail-locus-layout{transform:translateY(-5px)!important}}
+@media(prefers-reduced-motion:reduce){.thumbnail-evidence.thumbnail-locus-layout{transform:none!important}}
+.case>.product-overview+.project-meta{margin-top:32px}
+.home-hero .desk-doodle--newspaper{background-image:url('/assets/headline-newspaper-v220.svg')}
+.home-hero .desk-doodle--pointer{background-image:url('/assets/headline-pointer-v220.svg')}
+
+/* Keep the original link-to-link spacing; trim only the final empty grid track. */
+body>footer .footer-top .contacts{width:max-content;max-width:100%;grid-template-columns:var(--contact-first-track,240px) max-content;justify-self:end;margin-left:auto;text-align:left}
+body>footer .footer-top .contacts>a{justify-self:stretch;text-align:left}
+/* Match the rendered ink weight, accounting for each SVG's display scale. */
+.home-hero .headline-pencil-rule{stroke-width:1.1}
+.home-hero .headline-pencil-rule path{vector-effect:non-scaling-stroke;stroke-width:1.1}
+.home-hero .desk-doodle--pointer{background-image:url('/assets/headline-pointer-v221.svg')}
+.home-hero .desk-doodle--newspaper{background-image:url('/assets/headline-newspaper-v221.svg')}
+/* Individual white chart panels, with the robot in one aligned side column. */
+.thumbnail-evidence.thumbnail-locus-layout{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.locus-thumb-charts{padding:0;background:none;border:0;box-shadow:none;gap:12px}
+.locus-thumb-charts .locus-thumb-crop{padding:8px;background:#fff;border:1px solid #dfe8ed;border-radius:8px;mix-blend-mode:normal;filter:none;box-shadow:0 3px 9px #2344570b}
+.locus-thumb-charts .locus-thumb-crop+.locus-thumb-crop{border:1px solid #dfe8ed}
+.locus-thumb-aside{position:relative;inset:auto;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.locus-thumb-aside .locus-brand-logo{position:absolute;right:0;top:-27%;width:62%;height:auto}
+.locus-thumb-aside .locus-new-bot{width:100%;height:90%;display:flex;align-items:center;justify-content:center}
+.locus-thumb-aside .locus-new-bot img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.thumbnail-evidence.thumbnail-locus-layout{gap:10px}.locus-thumb-charts{gap:8px}.locus-thumb-charts .locus-thumb-crop{padding:5px;border-radius:6px}}
+
+/* Restore the prior footer group layout, retaining the centered copyright. */
+body>footer .footer-top .contacts{width:min(100%,600px);grid-template-columns:repeat(2,minmax(0,1fr));justify-self:end;margin-left:auto;text-align:left}
+body>footer .footer-top .contacts>a{justify-self:stretch;text-align:left}
+/* The logo and robot share one centered column, inside the chart pair's height. */
+.locus-thumb-aside{position:relative;inset:auto;width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:54px minmax(0,1fr);gap:12px;align-items:center;justify-items:center}
+.locus-thumb-aside .locus-brand-logo{position:static;inset:auto;width:62%;height:100%;display:flex;align-items:center;justify-content:center}
+.locus-thumb-aside .locus-brand-logo img{width:100%;height:100%;object-fit:contain}
+.locus-thumb-aside .locus-new-bot{width:100%;height:100%;min-height:0}
+.locus-thumb-aside .locus-new-bot img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.locus-thumb-aside{grid-template-rows:40px minmax(0,1fr);gap:8px}}
+/* Neutral structure makes the retained Iris accents carry a specific purpose. */
+.case-heading h1,.ds-hero h1,.about-intro .about-typed-heading,.about-intro .typed-greeting,.about-intro .about-heading-dot{color:var(--text-primary)!important}
+.eyebrow,p.eyebrow,.section-label,.chapter-marker,.sheet-label,.research-kicker,.evidence-source,.project-meta>div>span,.bio-spec dt,.finding-response>div>span,.finding-response span,.footer-name{color:var(--text-secondary)!important}
+.section-number,.case-reading-content .section-number{color:var(--text-secondary)!important;background:var(--surface-card)!important;border:1px solid var(--border-subtle)}
+.case .story-kicker,.case .impact-register>div,.artifact-links li{border-color:var(--border-subtle)}
+.case .impact-register>div,.artifact-links a{border-top-color:var(--border-subtle)}
+.artifact-links a>svg,.comparison-bridge,.iteration-hand-arrow{color:var(--text-secondary)!important}
+body>footer .footer-name{color:var(--text-primary)!important}
+.case-nav a:not([aria-current]),.story-shortcuts a,.back,.next-project>a{color:var(--text-secondary)}
+.case-nav a[aria-current],.case-nav a:hover,.story-shortcuts a:hover,.back:hover,.next-project>a:hover{color:var(--color-iris-strong)}
+.home-hero .headline-pencil-rule{stroke:var(--text-primary)}
+.home-hero .desk-doodle--pointer{background-image:url('/assets/headline-pointer-v222.svg')}
+.home-hero .desk-doodle--newspaper{background-image:url('/assets/headline-newspaper-v222.svg')}
+/* Explicit rows keep intrinsic robot proportions from stretching the fixed thumbnail stage. */
+.thumbnail-evidence.thumbnail-locus-layout{grid-template-rows:minmax(0,1fr)}
+.locus-thumb-charts,.locus-thumb-aside{min-height:0}
+.locus-thumb-aside .locus-new-bot{width:auto;max-width:100%;height:100%;aspect-ratio:698/1546;justify-self:center}
+
+/* Match the reference composition: two charts left, centered logo/robot column right. */
+.thumbnail-evidence.thumbnail-locus-layout{inset:19.5% 5.2% 19.5% 4.8%!important;grid-template-columns:minmax(0,75fr) minmax(0,18fr);grid-template-rows:minmax(0,1fr);gap:7%;align-items:stretch}
+.locus-thumb-charts{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:5%;padding:0;background:transparent;border:0;box-shadow:none}
+.locus-thumb-charts .locus-thumb-crop,.locus-thumb-charts .locus-thumb-crop+.locus-thumb-crop{padding:0;border:1px solid #e4e9ed;border-radius:1px;background:white;box-shadow:none}
+.locus-thumb-aside{height:100%;min-height:0;grid-template-rows:minmax(0,28fr) minmax(0,64fr);row-gap:8%;align-items:center;justify-items:center}
+.locus-thumb-aside .locus-brand-logo{position:static;width:100%;height:100%}
+.locus-thumb-aside .locus-new-bot{width:auto;max-width:100%;height:100%;aspect-ratio:698/1546;justify-self:center}
+/* Restore the requested Iris wayfinding and case-study labels. */
+.case .section-label,.ds-section-header>.chapter-marker{color:var(--color-iris-strong)!important}
+.case .section-number,.case-reading-content .section-number{color:white!important;background:var(--color-iris)!important;border-color:transparent}
+.case .project-meta>div>span{color:var(--color-iris-strong)!important}
+.case .story-kicker{border-left-color:var(--color-iris)}
+/* Template diagrams align to the section's reading edge without an outer colored panel. */
+.ds-page #in-use>.composition-board,.ds-page #in-use>.ds-responsive-contract{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;width:100%;margin-inline:0}
+.ds-page #in-use .composition-board>figure{padding:0;margin-inline:0}
+.ds-page #in-use .layout-schematic{margin-inline:0;width:100%}
+.ds-page #in-use .ds-responsive-contract>h3{margin-left:0}
+.ds-page #in-use .ds-layout-proof{gap:24px}
+.ds-page #in-use .ds-layout-proof article{padding-inline:0;text-align:left;border-left:0}
+.ds-page #in-use .ds-layout-proof .layout-wire{margin-inline:0}
+
+/* Revision 224: contained templates, centered layout proofs, shared accent. */
+.ds-page #in-use .layout-schematic{border:1px solid var(--border-subtle);box-sizing:border-box}
+.ds-page #in-use .ds-layout-proof .layout-wire{margin-inline:auto}
+.thumbnail-evidence.thumbnail-locus-layout{inset:17.975% 2.95% 17.975% 2.55%!important}
+.case-nav a:is(:hover,:focus-visible){color:var(--color-iris)!important;text-decoration:underline!important;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* Revision 225: one shared marker treatment and a tighter, centered thumbnail composition. */
+.ds-page .ds-section-header>.section-label{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--color-iris)!important;text-transform:uppercase}
+.ds-page .ds-section-header>.section-label .section-number{flex:none;min-width:38px;height:34px;padding:4px 8px;border-radius:var(--radius-pill);background:var(--color-iris);color:white}
+.ds-page .ds-section-header>p:not(.chapter-marker){margin:0}
+.thumbnail-evidence.thumbnail-locus-layout{inset:17.975% 5.1% 17.975% 5.1%!important;grid-template-columns:minmax(0,75fr) minmax(0,18fr);gap:2.5%}

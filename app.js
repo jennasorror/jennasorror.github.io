@@ -115,19 +115,6 @@ document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=
  const path=location.pathname;menu.querySelectorAll('[data-menu-page]').forEach(link=>{const selected=link.dataset.menuPage==='work'?(path==='/'||path.startsWith('/case-studies/')):path.startsWith(link.dataset.menuPage==='about'?'/about/':'/design-system/');if(selected)link.setAttribute('aria-current','page');});
 })();
 
-// A single letter-resolving typing pass, with a steady rhythm and stable layout.
-(() => {
- document.querySelectorAll('[data-resolving-type]').forEach(greeting=>{
- const motion=matchMedia('(prefers-reduced-motion: reduce)');if(motion.matches)return;
- const text=greeting.textContent,letters=Array.from(text),near={a:'eo',e:'ca',i:'lt',l:'it',t:'lf',b:'dp',o:'ce',u:'vn',m:'nw',n:'mr',r:'nt',s:'ce',j:'il'};
- const slots=letters.map(letter=>{const slot=document.createElement('span');slot.className='typing-slot';const measure=document.createElement('span');measure.className='typing-measure';measure.textContent=letter===' '?' ':letter;const ink=document.createElement('span');ink.className='typing-ink';slot.append(measure,ink);return {slot,ink,letter};});
- greeting.replaceChildren(...slots.map(x=>x.slot));greeting.classList.add('is-resolving');let raf,start;
- const finish=()=>{cancelAnimationFrame(raf);greeting.textContent=text;greeting.classList.remove('is-resolving');greeting.classList.add('is-resolved');};
- const step=now=>{start??=now;const elapsed=now-start-140;slots.forEach(({slot,ink,letter},i)=>{const local=elapsed-i*(1170/letters.length);let value='';if(local>=100)value=letter;else if(local>=0){const family=near[letter.toLowerCase()]||letter;value=family[Math.min(family.length-1,Math.floor(local/45))];if(letter!==letter.toLowerCase())value=value.toUpperCase();}if(ink.textContent!==value)ink.textContent=value;});if(elapsed>1280){finish();return;}raf=requestAnimationFrame(step);};
- document.fonts.ready.then(()=>{if(motion.matches)finish();else raf=requestAnimationFrame(step);});motion.addEventListener('change',e=>{if(e.matches)finish();});
- });
-})();
-
 // Fixed specimen canvases scale uniformly, like images; captions never reflow their contents.
 (()=>{const frames=[...document.querySelectorAll('iframe[data-component-specimen]')],sizes=new WeakMap(),contentWidths=new WeakMap();
 function layout(frame){const shell=frame.parentElement,canvas=Number(frame.dataset.canvasWidth)||640,height=sizes.get(frame)||180,fixed=!!frame.closest('.component-browser'),stageHeight=fixed?shell.clientHeight:height*Math.min(1,shell.clientWidth/canvas),scale=Math.min(1,shell.clientWidth/(contentWidths.get(frame)||canvas),stageHeight/height);if(!fixed)shell.style.height=Math.ceil(stageHeight)+'px';frame.style.width=canvas+'px';frame.style.height=height+'px';frame.style.transform='scale('+scale+')';frame.style.left=((shell.clientWidth-canvas*scale)/2)+'px';frame.style.top=Math.max(0,(stageHeight-height*scale)/2)+'px';dispatchEvent(new Event('component-preview-resize'));}

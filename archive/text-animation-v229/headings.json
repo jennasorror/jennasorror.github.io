@@ -1,0 +1,12 @@
+[
+  {
+    "path": "dist/index.html",
+    "key": "home-name",
+    "markup": "<span aria-hidden=\"true\" data-resolving-type=\"\">Jenna Sorror</span>"
+  },
+  {
+    "path": "dist/about/index.html",
+    "key": "about-heading",
+    "markup": "<span aria-hidden=\"true\" class=\"typed-greeting\" data-resolving-type=\"\">A little about me<span class=\"about-heading-dot\">.</span></span>"
+  }
+]

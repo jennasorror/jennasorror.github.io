@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "boxes",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/boxes.svg",
+    "sha256": "7e301f6c38337389f5a96675d14cb9d8ef8a613329e99c3dfcf7c635bdd1faae"
+  },
+  {
+    "icon": "list-ordered",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/list-ordered.svg",
+    "sha256": "df549e10677b86c9a9f07c0c696b40a4937019212e73bc982a4e8dae7c557d8f"
+  },
+  {
+    "icon": "route",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/route.svg",
+    "sha256": "604820e266c9b2addc2fab610c9f11e1ab3a154bbbc2bc8625401adaa66ab3ee"
+  },
+  {
+    "icon": "timer",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/timer.svg",
+    "sha256": "6771297be65225d462c930865b6f9ee1617aa453885be4c8116a7512a77ac2b6"
+  }
+]

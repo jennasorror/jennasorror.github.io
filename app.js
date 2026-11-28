@@ -96,8 +96,8 @@ document.querySelectorAll('[data-evidence-viewer]').forEach(viewer=>{const tabs=
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});update();
  });
 })();
-// The global navigation reflects the current page or project collection.
-(()=>{const path=location.pathname.replace(/\/$/,'')||'/';document.querySelectorAll('header a:not(.brand)').forEach(link=>{const target=new URL(link.href,location.href).pathname.replace(/\/$/,'')||'/';link.removeAttribute('aria-current');if(target===path)link.setAttribute('aria-current','page');else if(target==='/'&&path.startsWith('/case-studies/'))link.setAttribute('aria-current','true');});})();
+// The global navigation reflects the current page or its project collection.
+(()=>{const normalize=path=>path.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/',path=normalize(location.pathname);document.querySelectorAll('header nav a,header .system-link').forEach(link=>{const target=normalize(new URL(link.href,location.href).pathname),selected=target==='/'?(path==='/'||path.startsWith('/case-studies/')):target===path;link.removeAttribute('aria-current');if(selected)link.setAttribute('aria-current',target==='/'&&path!=='/'?'true':'page');});})();
 
 // A native modal provides focus containment and Escape behavior for the mobile sidebar.
 (()=>{

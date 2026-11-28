@@ -1,12 +1,12 @@
 :root{
 /* Primitives: white, clear ink, Iris identity and Ink text. */
---color-iris-strong:var(--color-iris);--color-white:#ffffff;--color-ink:#1a1a1a;--color-slate:#565650;--color-line:#deded9;--color-cloud:#f5f5f3;
---color-brand:var(--color-iris);--color-brand-strong:var(--color-iris);--color-brand-pressed:var(--color-iris);--color-brand-hover:var(--color-iris);
+--color-white:#ffffff;--color-ink:#1a1a1a;--color-slate:#565650;--color-line:#deded9;--color-cloud:#f5f5f3;
+--color-brand:#5954d6;--color-brand-pressed:#4742b3;--color-brand-hover:#504bc5;
 --color-before:#B42335;--color-after:#176B46;--feedback-before-surface:#FFF0F2;--feedback-after-surface:#E9F8EF;
 /* Semantic roles */
 --surface-page:var(--color-white);--surface-card:var(--color-white);--surface-subtle:var(--color-cloud);--surface-artifact:var(--color-cloud);--surface-highlight:var(--color-white);
---text-primary:var(--color-ink);--text-secondary:var(--color-slate);--text-brand:var(--color-brand);--accent:var(--color-brand-strong);--border-subtle:var(--color-line);--border-control:var(--color-slate);
---action-primary:var(--color-brand-strong);--action-hover:var(--color-brand-hover);--action-pressed:var(--color-brand-pressed);--surface-disabled:var(--surface-subtle);--text-disabled:var(--text-secondary);--text-on-action:var(--color-white);--focus-ring:var(--color-brand-strong);
+--text-primary:var(--color-ink);--text-secondary:var(--color-slate);--text-brand:var(--color-brand);--accent:var(--color-brand);--border-subtle:var(--color-line);--border-control:var(--color-slate);
+--action-primary:var(--color-brand);--action-hover:var(--color-brand-hover);--action-pressed:var(--color-brand-pressed);--surface-disabled:var(--surface-subtle);--text-disabled:var(--text-secondary);--text-on-action:var(--color-white);--focus-ring:var(--color-brand);
 --font-display:ApfelGrotezk,Arial,sans-serif;--font-body:DM,Arial,sans-serif;--font-code:ui-monospace,SFMono-Regular,Consolas,monospace;
 --type-hero:clamp(38px,4.2vw,56px);--type-title:clamp(36px,4vw,52px);--type-section:clamp(28px,2.5vw,32px);--type-heading:22px;--type-body:18px;--type-control:16px;--type-caption:14px;--type-card:18px;--type-component-heading:16px;--type-title-weight:600;--type-hero-weight:700;
 --leading-body:1.6;--leading-title:1.08;
@@ -22,7 +22,7 @@
 
 :root{
 /* Selection has an Iris wash. Supporting content stays white. */
---color-brand-wash:color-mix(in srgb,var(--color-iris) 8%,white);--color-iris:#5954d6;
+--color-brand-wash:color-mix(in srgb,var(--color-brand) 8%,white);
 --surface-support:var(--color-white);--surface-research:var(--color-white);--surface-selected:var(--color-brand-wash);--text-editorial:var(--action-primary);
 --radius-panel:16px;--button-radius:var(--radius-pill);--shadow-soft:0 3px 12px #1a1a1a0a;
 }
@@ -32,8 +32,8 @@
 @media(max-width:800px){:root{--page-gutter:24px}}
 @media(max-width:600px){:root{--page-gutter:20px}}
 
-:root{--link-text:var(--color-iris);--link-text-hover:var(--color-iris-strong)}
+:root{--link-text:var(--color-brand);--link-text-hover:var(--color-brand)}
 :root{--surface-showcase:#e8ecef;--shadow-showcase:0 18px 42px #1a1a1a1a}
 
 /* Accent roles are deliberate; routine reading and structure use neutral ink. */
-:root{--text-editorial:var(--text-secondary);--link-text:var(--text-primary);--link-text-hover:var(--color-iris-strong)}
+:root{--text-editorial:var(--text-secondary);--link-text:var(--text-primary);--link-text-hover:var(--color-brand)}

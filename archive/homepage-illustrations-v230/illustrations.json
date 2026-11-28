@@ -1,0 +1,10 @@
+[
+  {
+    "key": "ux-designer",
+    "markup": "<span aria-hidden=\"true\" class=\"desk-doodle desk-doodle--pointer headline-desk-doodle\"></span>"
+  },
+  {
+    "key": "journalist",
+    "markup": "<span aria-hidden=\"true\" class=\"desk-doodle desk-doodle--newspaper headline-desk-doodle\"></span>"
+  }
+]

@@ -1,0 +1,11 @@
+/* Type and color combine into one applied style. */
+body>header .system-link{display:inline-flex;align-items:center;justify-content:center;position:relative;inset:auto;transform:none;width:48px;min-width:48px;height:48px;min-height:48px;padding:4px;border:0;border-radius:6px;background:transparent;box-shadow:none;color:var(--text-primary)}
+.system-kit.style-mark{position:relative;display:block;width:38px;height:38px}
+.style-type{position:absolute;left:1px;top:1px;font:500 24px/1.3 var(--font-display);letter-spacing:-1.6px;color:var(--text-primary)}
+.style-rule{position:absolute;left:2px;right:1px;bottom:4px;height:1px;background:var(--border-subtle)}
+.style-color{position:absolute;left:29px;top:5px;width:8px;height:8px;border-radius:1px;background:var(--color-iris);transform-origin:right center;transition:left 480ms cubic-bezier(.2,.7,.2,1),top 480ms cubic-bezier(.2,.7,.2,1),width 480ms cubic-bezier(.2,.7,.2,1),height 480ms cubic-bezier(.2,.7,.2,1)}
+.system-link:is(:hover,:focus-visible,[aria-current="page"]) .style-color{left:2px;top:31px;width:35px;height:3px}
+.system-link:after{content:'Design system';position:absolute;right:0;top:calc(100% + 6px);padding:6px 9px;border:1px solid var(--border-subtle);border-radius:6px;background:var(--surface-page);color:var(--text-primary);font:400 12px/1.4 var(--font-body);white-space:nowrap;box-shadow:0 3px 10px #1a1a1a0d;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity 180ms ease,transform 180ms ease}
+.system-link:is(:hover,:focus-visible):after{opacity:1;transform:none}
+@media(max-width:900px){body>header .system-link{display:none}}
+@media(prefers-reduced-motion:reduce){.system-link:after,.system-kit *{transition:none!important}}
